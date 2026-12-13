@@ -51,6 +51,7 @@ The project is currently under development.
 |---|---|---|
 | ChatGPT | Coursework specification analysis and project planning | Provided guidance on coursework requirements, development workflow and initial project setup. |
 | ChatGPT | Project architecture planning | Discussed the project folder structure, the responsibilities of each folder, and how components, pages, services, types and state management connect and work together. |
+| ChatGPT | Routing and shared layout | Discussed how HashRouter, Routes, Link, Outlet and useParams work. |
 
 This declaration will be updated throughout development.
 
