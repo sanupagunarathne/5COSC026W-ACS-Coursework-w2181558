@@ -1,0 +1,34 @@
+import { Link } from "react-router-dom";
+import type { Task } from "../types/Task";
+import StatusBadge from "./StatusBadge";
+import PriorityBadge from "./PriorityBadge";
+
+interface TaskCardProps {
+    task: Task;
+}
+
+function TaskCard({ task }: TaskCardProps) {
+    return (
+        <article className="task-card">
+            <h2>{task.title}</h2>
+
+            <p>Category: {task.category}</p>
+
+            <p>
+                Status: <StatusBadge status={task.status} />
+            </p>
+
+            <p>
+                Priority: <PriorityBadge priority={task.priority} />
+            </p>
+
+            <p>Due Date: {task.dueDate}</p>
+
+            <Link to={`/tasks/${task.id}`}>
+                View Details
+            </Link>
+        </article>
+    );
+}
+
+export default TaskCard;

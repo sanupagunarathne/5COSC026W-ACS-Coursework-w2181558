@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Task } from "../types/Task";
 import { getTasks } from "../services/TaskService";
+import TaskCard from "../components/TaskCard";
 
 function TaskListPage() {
     const [tasks, setTasks] = useState<Task[]>([]);
@@ -35,13 +36,11 @@ function TaskListPage() {
             )}
 
             {!loading && !error && tasks.length > 0 && (
-                <ul>
+                <div className="task-list">
                     {tasks.map((task) => (
-                        <li key={task.id}>
-                            {task.title}
-                        </li>
+                     <TaskCard key={task.id} task={task} />
                     ))}
-                </ul>
+                </div>
             )}
         </div>
     );
