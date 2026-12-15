@@ -1,44 +1,37 @@
-import { useEffect, useState } from "react";
-import type { Task } from "../types/Task";
-import { getTasks } from "../services/TaskService";
+import { useEffect } from "react";
+import { useTaskStore } from "../stores/taskStore";
 import TaskCard from "../components/TaskCard";
 
 function TaskListPage() {
-    const [tasks, setTasks] = useState<Task[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const tasks = useTaskStore((state) => state.tasks);
+    const status = useTaskStore((state) => state.status);
+    const error = useTaskStore((state) => state.error);
+    const loadTasks = useTaskStore((state) => state.loadTasks);
 
     useEffect(() => {
-        async function loadTasks() {
-            try {
-                const data = await getTasks();
-                setTasks(data);
-            } catch {
-                setError("Failed to load tasks. Please try again.");
-            } finally {
-                setLoading(false);
-            }
-        }
-
         loadTasks();
-    }, []);
+    }, [loadTasks]);
 
     return (
         <div>
             <h1>My Tasks</h1>
 
-            {loading && <p role="status">Loading tasks...</p>}
+            {(status === "idle" || status === "loading") && (
+                <p role="status">Loading tasks...</p>
+            )}
 
-            {error && <p role="alert">{error}</p>}
+            {status === "error" && (
+                <p role="alert">{error}</p>
+            )}
 
-            {!loading && !error && tasks.length === 0 && (
+            {status === "success" && tasks.length === 0 && (
                 <p>No tasks available.</p>
             )}
 
-            {!loading && !error && tasks.length > 0 && (
+            {status === "success" && tasks.length > 0 && (
                 <div className="task-list">
                     {tasks.map((task) => (
-                     <TaskCard key={task.id} task={task} />
+                        <TaskCard key={task.id} task={task} />
                     ))}
                 </div>
             )}

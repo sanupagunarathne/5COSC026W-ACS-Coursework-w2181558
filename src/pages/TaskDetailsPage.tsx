@@ -1,50 +1,40 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import type { Task } from "../types/Task";
-import { getTaskById } from "../services/TaskService";
+import { useTaskStore } from "../stores/taskStore";
 import StatusBadge from "../components/StatusBadge";
 import PriorityBadge from "../components/PriorityBadge";
 
 function TaskDetailsPage() {
     const { id } = useParams();
 
-    const [task, setTask] = useState<Task | undefined>(undefined);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
+    const tasks = useTaskStore((state) => state.tasks);
+    const status = useTaskStore((state) => state.status);
+    const error = useTaskStore((state) => state.error);
+    const loadTasks = useTaskStore((state) => state.loadTasks);
 
     useEffect(() => {
-        async function loadTask() {
-            setLoading(true);
-            setError("");
+        loadTasks();
+    }, [loadTasks]);
 
-            try {
-                const data = await getTaskById(Number(id));
-                setTask(data);
-            } catch {
-                setError("Failed to load task details.");
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        loadTask();
-    }, [id]);
+    const task = tasks.find((task) => task.id === Number(id));
 
     return (
         <div>
             <h1>Task Details</h1>
 
-            {loading && <p role="status">Loading task...</p>}
+            {(status === "idle" || status === "loading") && (
+                <p role="status">Loading task...</p>
+            )}
 
-            {!loading && error && (
+            {status === "error" && (
                 <p role="alert">{error}</p>
             )}
 
-            {!loading && !error && !task && (
+            {status === "success" && !task && (
                 <p>Task not found.</p>
             )}
 
-            {!loading && !error && task && (
+            {status === "success" && task && (
                 <article>
                     <h2>{task.title}</h2>
 
