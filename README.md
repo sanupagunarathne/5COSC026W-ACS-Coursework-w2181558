@@ -59,6 +59,14 @@ form inputs and other component-specific interactions.
 
 The project is currently under development.
 
+## JSON Data Structure
+
+The application uses a local JSON file located at `public/data/tasks.json`. The dataset contains 15 sample task records.
+
+Each task includes a unique ID, title, description, category, priority, status, due date and creation date.
+
+TypeScript interfaces and union types are used to maintain a consistent task structure throughout the application.
+
 ## AI Usage Declaration
 
 | AI Tool | Purpose | Contribution |
@@ -70,10 +78,11 @@ The project is currently under development.
 
 This declaration will be updated throughout development.
 
-## JSON Data Structure
+## Data Persistence
 
-The application uses a local JSON file located at `public/data/tasks.json`. The dataset contains 15 sample task records.
+The initial task records are retrieved from a static JSON
+file. Newly created tasks are stored in Zustand state
+during the current application session.
 
-Each task includes a unique ID, title, description, category, priority, status, due date and creation date.
-
-TypeScript interfaces and union types are used to maintain a consistent task structure throughout the application.
+Changes are temporary and will be lost when the browser
+page is refreshed.
