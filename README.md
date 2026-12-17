@@ -67,6 +67,35 @@ Each task includes a unique ID, title, description, category, priority, status, 
 
 TypeScript interfaces and union types are used to maintain a consistent task structure throughout the application.
 
+## Data Persistence
+
+The initial task records are retrieved from a static JSON
+file. Newly created tasks are stored in Zustand state
+during the current application session.
+
+Changes are temporary and will be lost when the browser
+page is refreshed.
+
+## Authentication
+
+Focus uses a simulated client-side authentication system.
+
+A demonstration account is provided for testing.
+Authentication state is managed using a separate Zustand
+store.
+
+The simulated token is stored in memory and is lost
+when the browser is refreshed.
+
+This is not a real JWT authentication system. There is
+no backend to verify credentials or enforce authorisation.
+
+In-memory storage avoids persistent token storage, but
+malicious JavaScript could still compromise application
+state through cross-site scripting (XSS).
+
+Real credentials should not be entered into the application.
+
 ## AI Usage Declaration
 
 | AI Tool | Purpose | Contribution |
@@ -77,12 +106,3 @@ TypeScript interfaces and union types are used to maintain a consistent task str
 | ChatGPT | Zustand state management | Discussed the differences between local and global state, Zustand store architecture, typed state, actions and selectors using the Week 08 lecture materials. Provided example code for the task store and explained how to connect the existing pages to shared state and prevent unnecessary data fetching. |
 
 This declaration will be updated throughout development.
-
-## Data Persistence
-
-The initial task records are retrieved from a static JSON
-file. Newly created tasks are stored in Zustand state
-during the current application session.
-
-Changes are temporary and will be lost when the browser
-page is refreshed.

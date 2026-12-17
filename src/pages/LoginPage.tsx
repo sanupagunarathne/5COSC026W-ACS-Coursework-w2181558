@@ -1,6 +1,93 @@
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "../stores/authStore";
+
 function LoginPage() {
+    const navigate = useNavigate();
+
+    const login = useAuthStore((state) => state.login);
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
+
+    function handleLogin(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+
+        setError("");
+
+        if (email.trim() === "") {
+            setError("Email is required.");
+            return;
+        }
+
+        if (password.length < 6) {
+            setError("Password must contain at least 6 characters.");
+            return;
+        }
+
+        const success = login(email.trim(), password);
+
+        if (success) {
+            navigate("/");
+        } else {
+            setError("Invalid email or password.");
+        }
+    }
+
     return (
-        <h1>Login</h1>
+        <div>
+            <h1>Login</h1>
+
+            <form onSubmit={handleLogin}>
+                <div>
+                    <label htmlFor="email">Email</label>
+
+                    <input
+                        id="email"
+                        type="email"
+                        value={email}
+                        onChange={(event) =>
+                            setEmail(event.target.value)
+                        }
+                        required
+                    />
+                </div>
+
+                <div>
+                    <label htmlFor="password">Password</label>
+
+                    <input
+                        id="password"
+                        type="password"
+                        value={password}
+                        onChange={(event) =>
+                            setPassword(event.target.value)
+                        }
+                        required
+                    />
+                </div>
+
+                {error && (
+                    <p role="alert">{error}</p>
+                )}
+
+                <button type="submit">
+                    Login
+                </button>
+            </form>
+
+            <h2>Demo Account</h2>
+
+            <p>Email: demo@focus.example</p>
+            <p>Password: demo123</p>
+
+            <p>
+                This application uses simulated authentication.
+                Do not enter real account credentials.
+            </p>
+        </div>
     );
 }
 
