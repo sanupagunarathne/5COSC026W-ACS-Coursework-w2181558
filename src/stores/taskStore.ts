@@ -8,6 +8,8 @@ interface TaskState {
     error: string;
     loadTasks: () => Promise<void>;
     addTask: (values: TaskInput) => number;
+    updateTask: (id: number, values: TaskInput) => void;
+    deleteTask: (id: number) => void;
 }
 
 export const useTaskStore = create<TaskState>((set, get) => ({
@@ -66,5 +68,46 @@ export const useTaskStore = create<TaskState>((set, get) => ({
         });
 
         return nextId;
+    },
+
+    updateTask: (id, values) => {
+        const tasks = get().tasks;
+
+        const existingTask = tasks.find((task) => task.id === id);
+
+        if (!existingTask) {
+            throw new Error("Task not found.");
+        }
+
+        const updatedTasks = tasks.map((task) => {
+            if (task.id === id) {
+                return {
+                    ...task,
+                    ...values
+                };
+            }
+
+            return task;
+        });
+
+        set({
+            tasks: updatedTasks
+        });
+    },
+
+    deleteTask: (id) => {
+        const tasks = get().tasks;
+
+        const existingTask = tasks.find((task) => task.id === id);
+
+        if (!existingTask) {
+            throw new Error("Task not found.");
+        }
+
+        const remainingTasks = tasks.filter((task) => task.id !== id);
+
+        set({
+            tasks: remainingTasks
+        });
     }
 }));

@@ -1,22 +1,47 @@
-import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+
 import { useTaskStore } from "../stores/taskStore";
 import StatusBadge from "../components/StatusBadge";
 import PriorityBadge from "../components/PriorityBadge";
 
 function TaskDetailsPage() {
     const { id } = useParams();
+    const navigate = useNavigate();
 
     const tasks = useTaskStore((state) => state.tasks);
     const status = useTaskStore((state) => state.status);
     const error = useTaskStore((state) => state.error);
     const loadTasks = useTaskStore((state) => state.loadTasks);
+    const deleteTask = useTaskStore((state) => state.deleteTask);
+
+    const [deleteError, setDeleteError] = useState("");
 
     useEffect(() => {
         loadTasks();
     }, [loadTasks]);
 
     const task = tasks.find((task) => task.id === Number(id));
+
+    function handleDeleteTask() {
+        setDeleteError("");
+
+        const confirmed = window.confirm(
+            "Are you sure you want to delete this task?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+            deleteTask(Number(id));
+
+            navigate("/tasks");
+        } catch {
+            setDeleteError("Failed to delete task. Please try again.");
+        }
+    }
 
     return (
         <div>
@@ -28,6 +53,10 @@ function TaskDetailsPage() {
 
             {status === "error" && (
                 <p role="alert">{error}</p>
+            )}
+
+            {deleteError && (
+                <p role="alert">{deleteError}</p>
             )}
 
             {status === "success" && !task && (
@@ -51,6 +80,17 @@ function TaskDetailsPage() {
 
                     <p>Due Date: {task.dueDate}</p>
                     <p>Created At: {task.createdAt}</p>
+
+                    <Link to={`/tasks/${task.id}/edit`}>
+                        Edit Task
+                    </Link>
+
+                    <button
+                        type="button"
+                        onClick={handleDeleteTask}
+                    >
+                        Delete Task
+                    </button>
                 </article>
             )}
 
