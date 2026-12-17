@@ -2,12 +2,15 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
 import { useTaskStore } from "../stores/taskStore";
+import { useAuthStore } from "../stores/authStore";
 import StatusBadge from "../components/StatusBadge";
 import PriorityBadge from "../components/PriorityBadge";
 
 function TaskDetailsPage() {
     const { id } = useParams();
     const navigate = useNavigate();
+
+    const token = useAuthStore((state) => state.token);
 
     const tasks = useTaskStore((state) => state.tasks);
     const status = useTaskStore((state) => state.status);
@@ -24,6 +27,11 @@ function TaskDetailsPage() {
     const task = tasks.find((task) => task.id === Number(id));
 
     function handleDeleteTask() {
+        if (!token) {
+            navigate("/login");
+            return;
+        }
+
         setDeleteError("");
 
         const confirmed = window.confirm(
@@ -36,7 +44,6 @@ function TaskDetailsPage() {
 
         try {
             deleteTask(Number(id));
-
             navigate("/tasks");
         } catch {
             setDeleteError("Failed to delete task. Please try again.");
@@ -81,16 +88,28 @@ function TaskDetailsPage() {
                     <p>Due Date: {task.dueDate}</p>
                     <p>Created At: {task.createdAt}</p>
 
-                    <Link to={`/tasks/${task.id}/edit`}>
-                        Edit Task
-                    </Link>
+                    {token && (
+                        <div>
+                            <Link to={`/tasks/${task.id}/edit`}>
+                                Edit Task
+                            </Link>
 
-                    <button
-                        type="button"
-                        onClick={handleDeleteTask}
-                    >
-                        Delete Task
-                    </button>
+                            <button
+                                type="button"
+                                onClick={handleDeleteTask}
+                            >
+                                Delete Task
+                            </button>
+                        </div>
+                    )}
+
+                    {!token && (
+                        <p>
+                            <Link to="/login">Login</Link> to
+                            edit or delete this task.
+                        </p>
+                    )}
+
                 </article>
             )}
 

@@ -4,6 +4,7 @@ interface AuthState {
     email: string;
     token: string | null;
     login: (email: string, password: string) => boolean;
+    logout: () => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -26,5 +27,12 @@ export const useAuthStore = create<AuthState>((set) => ({
         }
 
         return false;
+    },
+
+    logout: () => {
+        set({
+            email: "",
+            token: null
+        });
     }
 }));

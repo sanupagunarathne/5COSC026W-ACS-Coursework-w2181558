@@ -106,3 +106,21 @@ Real credentials should not be entered into the application.
 | ChatGPT | Zustand state management | Discussed the differences between local and global state, Zustand store architecture, typed state, actions and selectors using the Week 08 lecture materials. Provided example code for the task store and explained how to connect the existing pages to shared state and prevent unnecessary data fetching. |
 
 This declaration will be updated throughout development.
+
+### Protected Routes and Logout
+
+The application uses a ProtectedRoute component to
+restrict access to task creation and editing pages.
+
+Unauthenticated users are redirected to the login page.
+Edit and delete controls are only available to
+authenticated users.
+
+The logout action clears the email and simulated token
+from the Zustand authentication store and redirects
+the user to the login page.
+
+These restrictions demonstrate client-side authorisation
+but do not provide real security. A production application
+would require backend authentication, token validation
+and server-side access control.
