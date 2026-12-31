@@ -78,7 +78,7 @@ function TaskForm({
                     aria-describedby="title-error"
                 />
 
-                <p id="title-error">
+                <p id="title-error" className="field-error">
                     {touched.title && errors.title}
                 </p>
             </div>
@@ -108,7 +108,7 @@ function TaskForm({
                     aria-describedby="description-error"
                 />
 
-                <p id="description-error">
+                <p id="description-error" className="field-error">
                     {touched.description && errors.description}
                 </p>
             </div>
@@ -195,7 +195,7 @@ function TaskForm({
                     aria-describedby="dueDate-error"
                 />
 
-                <p id="dueDate-error">
+                <p id="dueDate-error" className="field-error">
                     {touched.dueDate && errors.dueDate}
                 </p>
             </div>

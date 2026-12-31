@@ -51,7 +51,7 @@ function CreateTaskPage() {
 }
 
     return (
-        <div>
+        <div className="task-form-page">
             <h1>Create Task</h1>
 
             {(status === "idle" || status === "loading") && (
@@ -79,7 +79,7 @@ function CreateTaskPage() {
                 the page is refreshed.
             </p>
 
-            <Link to="/tasks">Cancel</Link>
+            <Link to="/tasks" className="button-secondary">Cancel</Link>
         </div>
     );
 }

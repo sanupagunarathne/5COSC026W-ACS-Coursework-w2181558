@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../stores/authStore";
 import { useNotificationStore } from "../stores/notificationStore";
 
@@ -22,31 +22,30 @@ function Navbar() {
     }
 
     return (
-        <header>
-            <nav aria-label="Main navigation">
+        <header className="app-header">
+            <nav className="navbar" aria-label="Main navigation">
+                <Link to="/" className="brand">Focus.</Link>
 
-                <h2>Focus</h2>
-
-                <ul>
+                <ul className="nav-links">
                     <li>
-                        <Link to="/">Dashboard</Link>
+                        <NavLink to="/" end>Dashboard</NavLink>
                     </li>
 
                     <li>
-                        <Link to="/tasks">My Tasks</Link>
+                        <NavLink to="/tasks" end>My Tasks</NavLink>
                     </li>
 
                     {token && (
                         <li>
-                            <Link to="/tasks/new">
-                                Create Task
+                            <Link to="/tasks/new" className="button-primary">
+                                + Create Task
                             </Link>
                         </li>
                     )}
 
                     {!token && (
                         <li>
-                            <Link to="/login">Login</Link>
+                            <NavLink to="/login">Login</NavLink>
                         </li>
                     )}
 
@@ -54,6 +53,7 @@ function Navbar() {
                         <li>
                             <button
                                 type="button"
+                                className="button-secondary"
                                 onClick={handleLogout}
                             >
                                 Logout

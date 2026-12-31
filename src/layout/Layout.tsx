@@ -4,10 +4,10 @@ import Notification from "../components/Notification";
 
 function Layout() {
     return (
-        <div>
+        <div className="app-layout">
             <Navbar />
 
-            <main>
+            <main className="main-content">
                 <Notification />
                 <Outlet />
             </main>

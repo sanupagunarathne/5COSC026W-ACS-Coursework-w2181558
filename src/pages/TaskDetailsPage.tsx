@@ -63,7 +63,7 @@ function TaskDetailsPage() {
 }
 
     return (
-        <div>
+        <div className="task-details-page">
             <h1>Task Details</h1>
 
             {(status === "idle" || status === "loading") && (
@@ -102,13 +102,17 @@ function TaskDetailsPage() {
                     <p>Created At: {task.createdAt}</p>
 
                     {token && (
-                        <div>
-                            <Link to={`/tasks/${task.id}/edit`}>
+                        <div className="task-actions">
+                            <Link
+                                to={`/tasks/${task.id}/edit`}
+                                className="button-primary"
+                            >
                                 Edit Task
                             </Link>
 
                             <button
                                 type="button"
+                                className="button-danger"
                                 onClick={handleDeleteTask}
                             >
                                 Delete Task
@@ -126,7 +130,9 @@ function TaskDetailsPage() {
                 </article>
             )}
 
-            <Link to="/tasks">Back to My Tasks</Link>
+            <Link to="/tasks" className="button-secondary">
+                Back to My Tasks
+            </Link>
         </div>
     );
 }

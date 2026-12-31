@@ -24,6 +24,10 @@ The application allows users to create, view, update, delete and organise their 
 - Automatic overdue task identification.
 - Overdue indicators on task cards and task details.
 - Dashboard overdue task statistics.
+- Consistent monochrome visual design using custom CSS.
+- Styled task status, priority and overdue indicators.
+- Styled dashboard, forms, navigation and notifications.
+- Visible keyboard focus indicators.
 - Success notifications for task creation, editing and deletion.
 - Login and logout notifications.
 - Dismissible notification messages.
@@ -141,13 +145,25 @@ The logout action clears the email and simulated token from the Zustand authenti
 
 These restrictions demonstrate client-side authorisation but do not provide real security. A production application would require backend authentication, token validation and server-side access control.
 
+## Visual Design
+
+Focus uses a minimal monochrome visual design with a black, white and grey colour palette.
+
+CSS variables maintain consistent colours, borders and component styling throughout the application.
+
+Flexbox is used for navigation and filter controls, while CSS Grid is used for dashboard statistics and task card layouts.
+
+Styles are separated into global, layout, component and page-specific stylesheets to improve maintainability.
+
+Task statuses and priorities use text labels that identify them independently of colour.
+
 ## Development Status
 
 The project is currently under development.
 
 Core task management, routing, state management, simulated authentication, search and filtering have been implemented.
 
-Further functionality, visual design, responsive layouts, accessibility improvements, automated testing and deployment are planned.
+Further functionality, responsive layouts, accessibility improvements, automated testing and deployment are planned.
 
 ## AI Usage Declaration
 

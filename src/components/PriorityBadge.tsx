@@ -5,8 +5,10 @@ interface PriorityBadgeProps {
 }
 
 function PriorityBadge({ priority }: PriorityBadgeProps) {
+    const priorityClass = priority.toLowerCase();
+
     return (
-        <span className="priority-badge">
+        <span className={`priority-badge priority-${priorityClass}`}>
             {priority}
         </span>
     );

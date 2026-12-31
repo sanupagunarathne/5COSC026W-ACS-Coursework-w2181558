@@ -42,7 +42,7 @@ function LoginPage() {
     }
 
     return (
-        <div>
+        <div className="login-page">
             <h1>Login</h1>
 
             <form onSubmit={handleLogin}>
@@ -83,12 +83,13 @@ function LoginPage() {
                 </button>
             </form>
 
-            <h2>Demo Account</h2>
+            <div className="demo-account">
+                <h2>Demo Account</h2>
+                <p>Email: demo@focus.example</p>
+                <p>Password: demo123</p>
+            </div>
 
-            <p>Email: demo@focus.example</p>
-            <p>Password: demo123</p>
-
-            <p>
+            <p className="login-notice">
                 This application uses simulated authentication.
                 Do not enter real account credentials.
             </p>
