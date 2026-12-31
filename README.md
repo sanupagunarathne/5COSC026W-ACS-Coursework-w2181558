@@ -24,6 +24,9 @@ The application allows users to create, view, update, delete and organise their 
 - Automatic overdue task identification.
 - Overdue indicators on task cards and task details.
 - Dashboard overdue task statistics.
+- Success notifications for task creation, editing and deletion.
+- Login and logout notifications.
+- Dismissible notification messages.
 
 ## Technologies
 
@@ -73,6 +76,10 @@ A separate Zustand store manages authentication state.
 Local component state is managed using `useState` for form inputs, search values, filter selections and other component-specific interactions.
 
 Search and filtering operations calculate matching tasks without modifying the original task collection.
+
+A separate Zustand notification store manages shared
+success messages across application pages. This allows
+operation feedback to remain visible after navigation.
 
 ## JSON Data Structure
 

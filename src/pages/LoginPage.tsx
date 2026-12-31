@@ -2,11 +2,15 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../stores/authStore";
+import { useNotificationStore } from "../stores/notificationStore";
 
 function LoginPage() {
     const navigate = useNavigate();
 
     const login = useAuthStore((state) => state.login);
+    const showNotification = useNotificationStore(
+        (state) => state.showNotification
+    );
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -30,9 +34,10 @@ function LoginPage() {
         const success = login(email.trim(), password);
 
         if (success) {
+            showNotification("Login successful.");
             navigate("/");
         } else {
-            setError("Invalid email or password.");
+            showNotification("Invalid email or password.");
         }
     }
 

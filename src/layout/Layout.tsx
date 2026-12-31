@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Notification from "../components/Notification";
 
 function Layout() {
     return (
@@ -7,6 +8,7 @@ function Layout() {
             <Navbar />
 
             <main>
+                <Notification />
                 <Outlet />
             </main>
         </div>

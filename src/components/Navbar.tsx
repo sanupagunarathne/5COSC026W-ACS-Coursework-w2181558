@@ -1,14 +1,23 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuthStore } from "../stores/authStore";
+import { useNotificationStore } from "../stores/notificationStore";
 
 function Navbar() {
     const navigate = useNavigate();
 
     const token = useAuthStore((state) => state.token);
     const logout = useAuthStore((state) => state.logout);
+    const showNotification = useNotificationStore(
+        (state) => state.showNotification
+    );
 
     function handleLogout() {
         logout();
+
+        showNotification(
+            "Logged out successfully."
+        );
+
         navigate("/login", { replace: true });
     }
 

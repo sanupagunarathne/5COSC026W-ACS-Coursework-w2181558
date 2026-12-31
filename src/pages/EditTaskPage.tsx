@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import TaskForm from "../components/TaskForm";
 import type { TaskInput } from "../types/Task";
 import { useTaskStore } from "../stores/taskStore";
+import { useNotificationStore } from "../stores/notificationStore";
 
 function EditTaskPage() {
     const { id } = useParams();
@@ -14,6 +15,9 @@ function EditTaskPage() {
     const error = useTaskStore((state) => state.error);
     const loadTasks = useTaskStore((state) => state.loadTasks);
     const updateTask = useTaskStore((state) => state.updateTask);
+    const showNotification = useNotificationStore(
+        (state) => state.showNotification
+    );
 
     const [submitError, setSubmitError] = useState("");
 
@@ -24,16 +28,22 @@ function EditTaskPage() {
     const task = tasks.find((task) => task.id === Number(id));
 
     function handleUpdateTask(values: TaskInput) {
-        setSubmitError("");
+    setSubmitError("");
 
-        try {
-            updateTask(Number(id), values);
+    try {
+        updateTask(Number(id), values);
 
-            navigate(`/tasks/${id}`);
-        } catch {
-            setSubmitError("Failed to update task. Please try again.");
-        }
+        showNotification(
+            "Task updated successfully."
+        );
+
+        navigate(`/tasks/${id}`);
+    } catch {
+        setSubmitError(
+            "Failed to update task. Please try again."
+        );
     }
+}
 
     return (
         <div>

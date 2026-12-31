@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import TaskForm from "../components/TaskForm";
 import type { TaskInput } from "../types/Task";
 import { useTaskStore } from "../stores/taskStore";
+import { useNotificationStore } from "../stores/notificationStore";
 
 const initialValues: TaskInput = {
     title: "",
@@ -21,6 +22,9 @@ function CreateTaskPage() {
     const error = useTaskStore((state) => state.error);
     const loadTasks = useTaskStore((state) => state.loadTasks);
     const addTask = useTaskStore((state) => state.addTask);
+    const showNotification = useNotificationStore(
+        (state) => state.showNotification
+    );
 
     const [submitError, setSubmitError] = useState("");
 
@@ -29,16 +33,22 @@ function CreateTaskPage() {
     }, [loadTasks]);
 
     function handleCreateTask(values: TaskInput) {
-        setSubmitError("");
+    setSubmitError("");
 
-        try {
-            const newId = addTask(values);
+    try {
+        const newId = addTask(values);
 
-            navigate(`/tasks/${newId}`);
-        } catch {
-            setSubmitError("Failed to create task. Please try again.");
-        }
+        showNotification(
+            "Task created successfully."
+        );
+
+        navigate(`/tasks/${newId}`);
+    } catch {
+        setSubmitError(
+            "Failed to create task. Please try again."
+        );
     }
+}
 
     return (
         <div>

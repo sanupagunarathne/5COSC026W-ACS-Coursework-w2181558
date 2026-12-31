@@ -6,6 +6,7 @@ import { useAuthStore } from "../stores/authStore";
 import StatusBadge from "../components/StatusBadge";
 import PriorityBadge from "../components/PriorityBadge";
 import OverdueBadge from "../components/OverdueBadge";
+import { useNotificationStore } from "../stores/notificationStore";
 
 function TaskDetailsPage() {
     const { id } = useParams();
@@ -18,6 +19,9 @@ function TaskDetailsPage() {
     const error = useTaskStore((state) => state.error);
     const loadTasks = useTaskStore((state) => state.loadTasks);
     const deleteTask = useTaskStore((state) => state.deleteTask);
+    const showNotification = useNotificationStore(
+        (state) => state.showNotification
+    );
 
     const [deleteError, setDeleteError] = useState("");
 
@@ -28,28 +32,35 @@ function TaskDetailsPage() {
     const task = tasks.find((task) => task.id === Number(id));
 
     function handleDeleteTask() {
-        if (!token) {
-            navigate("/login");
-            return;
-        }
+    if (!token) {
+        navigate("/login");
+        return;
+    }
 
-        setDeleteError("");
+    setDeleteError("");
 
-        const confirmed = window.confirm(
-            "Are you sure you want to delete this task?"
+    const confirmed = window.confirm(
+        "Are you sure you want to delete this task?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        deleteTask(Number(id));
+
+        showNotification(
+            "Task deleted successfully."
         );
 
-        if (!confirmed) {
-            return;
-        }
-
-        try {
-            deleteTask(Number(id));
-            navigate("/tasks");
-        } catch {
-            setDeleteError("Failed to delete task. Please try again.");
-        }
+        navigate("/tasks");
+    } catch {
+        setDeleteError(
+            "Failed to delete task. Please try again."
+        );
     }
+}
 
     return (
         <div>
