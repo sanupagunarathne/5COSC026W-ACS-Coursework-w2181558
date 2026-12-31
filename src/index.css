@@ -96,3 +96,14 @@ textarea {
 :focus-visible {
     outline: 3px solid #737373;
 }
+
+main {
+    min-width: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+    overflow-wrap: anywhere;
+}

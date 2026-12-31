@@ -31,6 +31,9 @@ The application allows users to create, view, update, delete and organise their 
 - Success notifications for task creation, editing and deletion.
 - Login and logout notifications.
 - Dismissible notification messages.
+- Responsive mobile, tablet and desktop layouts.
+- Adaptive dashboard statistics and task card grids.
+- Mobile-friendly navigation, filters and forms.
 
 ## Technologies
 
@@ -156,6 +159,23 @@ Flexbox is used for navigation and filter controls, while CSS Grid is used for d
 Styles are separated into global, layout, component and page-specific stylesheets to improve maintainability.
 
 Task statuses and priorities use text labels that identify them independently of colour.
+
+### Responsive Design
+
+The application uses CSS media queries, Flexbox
+and CSS Grid to adapt to different screen sizes.
+
+The responsive layout uses two breakpoints:
+
+- Below 576px: Mobile layout.
+- 576px to 991px: Tablet layout.
+- 992px and above: Desktop layout.
+
+Dashboard statistics, task cards, navigation, forms
+and filter controls adapt to the available screen width.
+
+Responsive styles are maintained separately in
+`src/styles/responsive.css`.
 
 ## Development Status
 
