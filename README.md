@@ -2,15 +2,33 @@
 
 ## Project Overview
 
-A responsive Personal Task Manager developed for the 5COSC026W Advanced Client-Side Development coursework.
+Focus is a Personal Task Manager developed for the 5COSC026W Advanced Client-Side Development coursework.
 
-The application aims to allow users to create, view, update, delete and organize their personal tasks.
+The application allows users to create, view, update, delete and organise their personal tasks.
+
+## Features
+
+- View tasks and individual task details.
+- Create, edit and delete tasks.
+- Delete confirmation.
+- Reusable task forms with input validation.
+- Simulated login and logout.
+- Protected routes for task creation and editing.
+- Search tasks by title and description.
+- Filter tasks by status, priority and category.
+- Combine multiple filters.
+- Clear search and filter selections.
+- Display matching task counts.
+- Loading, error and empty states.
+- Global state management using Zustand.
 
 ## Technologies
 
 - React
 - TypeScript
 - Vite
+- React Router
+- Zustand
 - HTML
 - CSS
 - Git and GitHub
@@ -43,58 +61,83 @@ npm run lint
 
 ## State Management
 
-Zustand is used to manage shared task data across the
-application. The global store contains the task array,
-loading status, error messages and actions.
+Zustand is used to manage shared task data across the application. The global task store contains the task array, loading status, error messages and actions.
 
-The initial task data is retrieved from a static JSON file
-through a dedicated service layer. Zustand allows multiple
-pages to access the same data without unnecessary HTTP
-requests.
+The initial task data is retrieved from a static JSON file through a dedicated service layer. Zustand allows multiple pages to access the same data without unnecessary HTTP requests.
 
-Local component state will be managed using useState for
-form inputs and other component-specific interactions.
+A separate Zustand store manages authentication state.
 
-## Development Status
+Local component state is managed using `useState` for form inputs, search values, filter selections and other component-specific interactions.
 
-The project is currently under development.
+Search and filtering operations calculate matching tasks without modifying the original task collection.
 
 ## JSON Data Structure
 
 The application uses a local JSON file located at `public/data/tasks.json`. The dataset contains 15 sample task records.
 
-Each task includes a unique ID, title, description, category, priority, status, due date and creation date.
+Each task includes:
+
+- Unique ID
+- Title
+- Description
+- Category
+- Priority
+- Status
+- Due date
+- Creation date
 
 TypeScript interfaces and union types are used to maintain a consistent task structure throughout the application.
 
 ## Data Persistence
 
-The initial task records are retrieved from a static JSON
-file. Newly created tasks are stored in Zustand state
-during the current application session.
+The initial task records are retrieved from a static JSON file.
 
-Changes are temporary and will be lost when the browser
-page is refreshed.
+Task creation, editing and deletion operations are performed using Zustand state during the current application session.
+
+Changes are temporary and will be lost when the browser page is refreshed. The original JSON file is not modified.
 
 ## Authentication
 
 Focus uses a simulated client-side authentication system.
 
-A demonstration account is provided for testing.
-Authentication state is managed using a separate Zustand
-store.
+A demonstration account is provided for testing. Authentication state is managed using a separate Zustand store.
 
-The simulated token is stored in memory and is lost
-when the browser is refreshed.
+### Demo Account
 
-This is not a real JWT authentication system. There is
-no backend to verify credentials or enforce authorisation.
+| Field | Value |
+|---|---|
+| Email | demo@focus.example |
+| Password | demo123 |
 
-In-memory storage avoids persistent token storage, but
-malicious JavaScript could still compromise application
-state through cross-site scripting (XSS).
+### Token Storage and Security
+
+The simulated token is stored in memory and is lost when the browser is refreshed.
+
+This is not a real JWT authentication system. There is no backend to verify credentials or enforce authorisation.
+
+In-memory storage avoids persistent token storage, but malicious JavaScript could still compromise application state through cross-site scripting (XSS).
 
 Real credentials should not be entered into the application.
+
+### Protected Routes and Logout
+
+The application uses a ProtectedRoute component to restrict access to task creation and editing pages.
+
+Unauthenticated users are redirected to the login page.
+
+Edit and delete controls are only available to authenticated users.
+
+The logout action clears the email and simulated token from the Zustand authentication store and redirects the user to the login page.
+
+These restrictions demonstrate client-side authorisation but do not provide real security. A production application would require backend authentication, token validation and server-side access control.
+
+## Development Status
+
+The project is currently under development.
+
+Core task management, routing, state management, simulated authentication, search and filtering have been implemented.
+
+Further functionality, visual design, responsive layouts, accessibility improvements, automated testing and deployment are planned.
 
 ## AI Usage Declaration
 
@@ -106,21 +149,3 @@ Real credentials should not be entered into the application.
 | ChatGPT | Zustand state management | Discussed the differences between local and global state, Zustand store architecture, typed state, actions and selectors using the Week 08 lecture materials. Provided example code for the task store and explained how to connect the existing pages to shared state and prevent unnecessary data fetching. |
 
 This declaration will be updated throughout development.
-
-### Protected Routes and Logout
-
-The application uses a ProtectedRoute component to
-restrict access to task creation and editing pages.
-
-Unauthenticated users are redirected to the login page.
-Edit and delete controls are only available to
-authenticated users.
-
-The logout action clears the email and simulated token
-from the Zustand authentication store and redirects
-the user to the login page.
-
-These restrictions demonstrate client-side authorisation
-but do not provide real security. A production application
-would require backend authentication, token validation
-and server-side access control.
