@@ -5,6 +5,7 @@ import { useTaskStore } from "../stores/taskStore";
 import { useAuthStore } from "../stores/authStore";
 import StatusBadge from "../components/StatusBadge";
 import PriorityBadge from "../components/PriorityBadge";
+import OverdueBadge from "../components/OverdueBadge";
 
 function TaskDetailsPage() {
     const { id } = useParams();
@@ -73,6 +74,7 @@ function TaskDetailsPage() {
             {status === "success" && task && (
                 <article>
                     <h2>{task.title}</h2>
+                    <OverdueBadge task={task} />
 
                     <p>Description: {task.description}</p>
                     <p>Category: {task.category}</p>

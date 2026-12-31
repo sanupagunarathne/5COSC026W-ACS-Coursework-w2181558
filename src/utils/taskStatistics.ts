@@ -1,4 +1,5 @@
 import type { Task } from "../types/Task";
+import { isTaskOverdue } from "./taskDates";
 
 export function getTaskStatistics(tasks: Task[]) {
     const total = tasks.length;
@@ -15,6 +16,10 @@ export function getTaskStatistics(tasks: Task[]) {
         (task) => task.status === "Completed"
     ).length;
 
+    const overdue = tasks.filter(
+        (task) => isTaskOverdue(task)
+    ).length;
+
     const completionPercentage =
         total === 0
             ? 0
@@ -25,6 +30,7 @@ export function getTaskStatistics(tasks: Task[]) {
         toDo,
         inProgress,
         completed,
+        overdue,
         completionPercentage
     };
 }

@@ -69,6 +69,11 @@ function DashboardPage() {
                             title="Completed"
                             value={statistics.completed}
                         />
+
+                        <StatCard
+                            title="Overdue"
+                            value={statistics.overdue}
+                        />
                     </div>
 
                     <TaskProgress

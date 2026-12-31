@@ -21,6 +21,9 @@ The application allows users to create, view, update, delete and organise their 
 - Display matching task counts.
 - Loading, error and empty states.
 - Global state management using Zustand.
+- Automatic overdue task identification.
+- Overdue indicators on task cards and task details.
+- Dashboard overdue task statistics.
 
 ## Technologies
 
