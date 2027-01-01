@@ -55,7 +55,12 @@ function TaskForm({
         <form onSubmit={handleSubmit} noValidate>
 
             <div>
-                <label htmlFor="title">Title</label>
+                <label htmlFor="title">
+                    Title{" "}
+                    <span className="required-indicator">
+                        (required)
+                    </span>
+                </label>
 
                 <input
                     id="title"
@@ -84,7 +89,12 @@ function TaskForm({
             </div>
 
             <div>
-                <label htmlFor="description">Description</label>
+                <label htmlFor="description">
+                    Description{" "}
+                    <span className="required-indicator">
+                        (required)
+                    </span>
+                </label>
 
                 <textarea
                     id="description"
@@ -172,7 +182,12 @@ function TaskForm({
             </div>
 
             <div>
-                <label htmlFor="dueDate">Due Date</label>
+                <label htmlFor="dueDate">
+                    Due Date{" "}
+                    <span className="required-indicator">
+                        (required)
+                    </span>
+                </label>
 
                 <input
                     id="dueDate"

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Task } from "../types/Task";
+
 import StatusBadge from "./StatusBadge";
 import PriorityBadge from "./PriorityBadge";
 import OverdueBadge from "./OverdueBadge";
@@ -27,7 +28,10 @@ function TaskCard({ task }: TaskCardProps) {
 
             <p>Due Date: {task.dueDate}</p>
 
-            <Link to={`/tasks/${task.id}`}>
+            <Link
+                to={`/tasks/${task.id}`}
+                aria-label={`View Details: ${task.title}`}
+            >
                 View Details
             </Link>
         </article>

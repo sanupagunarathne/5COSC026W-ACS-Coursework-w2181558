@@ -34,6 +34,10 @@ The application allows users to create, view, update, delete and organise their 
 - Responsive mobile, tablet and desktop layouts.
 - Adaptive dashboard statistics and task card grids.
 - Mobile-friendly navigation, filters and forms.
+- Accessible navigation and visible keyboard focus.
+- Skip navigation control for keyboard users.
+- Associated form labels and required field indicators.
+- Accessible validation messages and operation feedback.
 
 ## Technologies
 
@@ -176,6 +180,26 @@ and filter controls adapt to the available screen width.
 
 Responsive styles are maintained separately in
 `src/styles/responsive.css`.
+
+## Accessibility
+
+Focus uses semantic HTML elements, associated form
+labels and ARIA attributes where appropriate.
+
+Accessibility features include:
+
+- Semantic header, navigation and main content elements.
+- Keyboard-accessible links, buttons and form controls.
+- Visible keyboard focus indicators.
+- A skip navigation control.
+- Descriptive accessible names for task details links.
+- Required field indicators.
+- Associated form validation messages.
+- Accessible loading, error and success announcements.
+- Text-based task status and priority indicators.
+
+Accessibility styles are maintained in
+`src/styles/accessibility.css`.
 
 ## Development Status
 

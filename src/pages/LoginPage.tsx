@@ -47,11 +47,17 @@ function LoginPage() {
 
             <form onSubmit={handleLogin}>
                 <div>
-                    <label htmlFor="email">Email</label>
+                    <label htmlFor="email">
+                        Email{" "}
+                        <span className="required-indicator">
+                            (required)
+                        </span>
+                    </label>
 
                     <input
                         id="email"
                         type="email"
+                        autoComplete="username"
                         value={email}
                         onChange={(event) =>
                             setEmail(event.target.value)
@@ -61,11 +67,17 @@ function LoginPage() {
                 </div>
 
                 <div>
-                    <label htmlFor="password">Password</label>
+                    <label htmlFor="password">
+                        Password{" "}
+                        <span className="required-indicator">
+                            (required)
+                        </span>
+                    </label>
 
                     <input
                         id="password"
                         type="password"
+                        autoComplete="current-password"
                         value={password}
                         onChange={(event) =>
                             setPassword(event.target.value)

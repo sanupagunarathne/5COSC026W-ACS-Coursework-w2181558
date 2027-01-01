@@ -1,0 +1,60 @@
+/* Skip navigation */
+
+.skip-link {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+
+    transform: translateY(-200%);
+
+    background-color: var(--primary);
+    color: white;
+
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Visible keyboard focus */
+
+:focus-visible {
+    outline: 3px solid #525252;
+    outline-offset: 3px;
+}
+
+/* Improve form control contrast */
+
+input,
+select,
+textarea {
+    border-color: #737373;
+}
+
+/* Required field indicators */
+
+.required-indicator {
+    font-size: 12px;
+    font-weight: normal;
+    color: var(--text-secondary);
+}
+
+/* Minimum interactive control height */
+
+button,
+.button-primary,
+.button-secondary,
+.button-danger {
+    min-height: 44px;
+}
+
+/* Navigation controls */
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
