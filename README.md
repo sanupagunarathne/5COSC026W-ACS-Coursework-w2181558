@@ -49,6 +49,9 @@ The application allows users to create, view, update, delete and organise their 
 - HTML
 - CSS
 - Git and GitHub
+- Vitest
+- React Testing Library
+- Happy DOM
 
 ## Getting Started
 
@@ -200,6 +203,27 @@ Accessibility features include:
 
 Accessibility styles are maintained in
 `src/styles/accessibility.css`.
+
+## Testing
+
+The application uses Vitest and React Testing Library
+for automated unit and component testing.
+
+Happy DOM provides a simulated browser environment,
+while Jest DOM provides additional assertions for
+checking rendered HTML elements.
+
+### Run Tests
+
+Run all tests once:
+
+    npm test
+
+Run tests in watch mode:
+
+    npm run test:watch
+
+Test files are maintained in the `src/tests/` folder.
 
 ## Development Status
 
